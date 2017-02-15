@@ -95,5 +95,6 @@ observable.subscribe(onNextAction);
 // 自动创建 Subscriber ，并使用 onNextAction 和 onErrorAction 来定义 onNext() 和 onError()
 observable.subscribe(onNextAction, onErrorAction);
 // 自动创建 Subscriber ，并使用 onNextAction、 onErrorAction 和 onCompletedAction 来定义 onNext()、 onError() 和 onCompleted()
-observable.subscribe(onNextAction, onErrorAction, onCompletedAction);```
+observable.subscribe(onNextAction, onErrorAction, onCompletedAction);
 ```
+# 5.异步，线程控制 —— Scheduler (一)
