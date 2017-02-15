@@ -5,10 +5,11 @@
 简洁。
 # 3.原理
 有四个基本概念
-#### 1.Observable(可被观察者)：发出事件
-#### 2.Observer，Subscriber (观察者)：接受事件
-#### 3.Subscribe（订阅）：连接
-#### 4.事件
+* 1.Observable(可被观察者)：发出事件
+* 2.Observer，Subscriber (观察者)：接受事件
+* 3.Subscribe（订阅）：连接
+* 4.事件
+
 # 4.基本的使用
 #### 1.创建观察者
 ```java
