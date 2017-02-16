@@ -47,6 +47,17 @@ Subscriber<String> subscriber = new Subscriber<String>() {
     }
 };
 ```
+
+ **不完整回调**
+
+```java
+new Action1<Integer>() {
+            @Override
+            public void call(Integer o) {
+                Log.d("tijun", "onNext() called with: s = [" + o+ "]");
+            }
+        });
+```
 ####2.创建被观察者
 * `create`
 ```java
