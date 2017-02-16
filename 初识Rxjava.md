@@ -1,5 +1,28 @@
 原文连接：http://gank.io/post/560e15be2dca930e00da1083#toc_1 扔物线
 
+```java
+    private void doRxjava4() {
+        List<Integer> li = new ArrayList<>();
+        li.add(1);
+        li.add(2);
+        li.add(3);
+        Observable.from(li)
+                .subscribeOn(Schedulers.newThread())
+                .map(new Func1<Integer, String>() {
+                    @Override
+                    public String call(Integer integer) {
+                        return integer+"";
+                    }
+                })
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(new Action1<String>() {
+                    @Override
+                    public void call(String o) {
+                        Log.d("tijun", "onNext() called with: s = [" + o + "]");
+                    }
+                });
+    }
+```
 # 1.什么是Rxjava
 用可观测的序列来组成异步的，基于事件的库。
 # 2.优点
