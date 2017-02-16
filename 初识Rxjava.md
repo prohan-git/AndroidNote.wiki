@@ -213,6 +213,9 @@ Observable.from(students)
 throttleFirst(): 在每次事件触发后的一定时间间隔内丢弃新的事件。
 
 常用作去抖动过滤，例如按钮的点击监听器： RxView.clickEvents(button) // RxBinding 代码，后面的文章有解释 .throttleFirst(500, TimeUnit.MILLISECONDS) // 设置防抖间隔为 500ms .subscribe(subscriber); 妈妈再也不怕我的用户手抖点开两个重复的界面啦。
+
+* **`timer()`**
+它的意思是延迟执行某个操作
 ####2)变换原理：lift()
 **针对事件序列的处理和再发送**
 
