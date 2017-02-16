@@ -225,8 +225,9 @@ Observable.create(onSubscribe)
     })
     .subscribeOn(AndroidSchedulers.mainThread()) // 指定主线程
 ///////////////////////////////////////////////////////////////////////////
-
     .observeOn(AndroidSchedulers.mainThread())
+    .subscribe(subscriber);
 ```
 如上，在 doOnSubscribe()的后面跟一个 subscribeOn() ，就能指定准备工作的线程了。
-    .subscribe(subscriber);
+
+    
