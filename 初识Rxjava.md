@@ -222,7 +222,7 @@ Observable.just(1, 2, 3, 4) // IO 线程，由 subscribeOn() 指定
     .subscribe(subscriber);  // Android 主线程，由 observeOn() 指定
 ````
 
-不过，不同于 `observeOn()`(消费事件) ， `subscribeOn()(发出事件通知)` 的位置放在哪里都可以，但它是只能调用一次的。
+不过，不同于 `observeOn()`(消费事件) ， `subscribeOn()(产生事件发出通知)` 的位置放在哪里都可以，但它是只能调用一次的。
 
 就是第一次`subscribeOn()`的调用，由于从suvscribe开始逆向驱动，所以出了最上面的一个，其余全部被屏蔽。
 ````java
