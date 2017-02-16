@@ -222,12 +222,14 @@ Observable.just(1, 2, 3, 4) // IO 线程，由 subscribeOn() 指定
     .subscribe(subscriber);  // Android 主线程，由 observeOn() 指定
 ````
 
-不过，不同于 `observeOn()`(消费事件) ， `subscribeOn()(产生事件)` 的位置放在哪里都可以，但它是只能调用一次的。
+不过，不同于 `observeOn()`(消费事件) ， `subscribeOn()(发出事件通知)` 的位置放在哪里都可以，但它是只能调用一次的。
+
+就是第一次`subscribeOn()`的调用，由于从suvscribe开始逆向驱动，所以出了最上面的一个，其余全部被屏蔽。
 ````java
 Observable.create(onSubscribe)
     .subscribeOn(Schedulers.io())//产生事件的线程
 ///////////////////////////////////////////////////////////////////////////
-//产生事件之前，准备工作的线程（onStart()）
+//消费事件之前，准备工作的线程（onStart()）
     .doOnSubscribe(new Action0() {
         @Override
         public void call() {
@@ -236,9 +238,11 @@ Observable.create(onSubscribe)
     })
     .subscribeOn(AndroidSchedulers.mainThread()) // 指定主线程
 ///////////////////////////////////////////////////////////////////////////
-    .observeOn(AndroidSchedulers.mainThread())
+    .observeOn(AndroidSchedulers.mainThread())//消费事件的线程
     .subscribe(subscriber);
 ```
 如上，在 doOnSubscribe()的后面跟一个 subscribeOn() ，就能指定准备工作的线程了。
+
+默认情况下， doOnSubscribe() 执行在 subscribe() 发生的线程；而如果在 doOnSubscribe() 之后有 subscribeOn() 的话，它将执行在离它最近的 subscribeOn() 所指定的线程。
 
     
