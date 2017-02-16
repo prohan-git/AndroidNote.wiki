@@ -22,3 +22,6 @@
 
 `observable.count()、observable.reduce()、observable.concat()`等等；
 #### 9. 其他如**`observable.toList()、observable.connect()、observable.publish()`**等等；
+
+##创建型操作符
+create操作符是所有创建型操作符的“根”，也就是说其他创建型操作符最后都是通过create操作符来创建Observable的，其流程图例如下：
