@@ -1,3 +1,4 @@
+原文连接：http://gank.io/post/560e15be2dca930e00da1083#toc_1 扔物线
 
 # 1.什么是Rxjava
 用可观测的序列来组成异步的，基于事件的库。
