@@ -131,6 +131,8 @@ Next: 3
 Sequence complete.
 
 ###defer操作符
+[使用defer实现延时订阅](https://github.com/prohan-git/AndroidNote/wiki/Rxjava_defer()-%E5%BB%B6%E6%97%B6%E8%AE%A2%E9%98%85)
+
 
 defer操作符是直到有订阅者订阅时，才通过Observable的工厂方法创建Observable并执行，defer操作符能够保证Observable的状态是最新的，其流程实例如下： 
 ![](https://raw.githubusercontent.com/prohan-git/AndroidNote/master/srcimage/rxjava_defer.png)
