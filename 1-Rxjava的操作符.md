@@ -187,7 +187,13 @@ defer操作符是直到有订阅者订阅时，才通过Observable的工厂方�
 just result:10 
 defer result:15
 
-可以看到，just操作符是在创建Observable就进行了赋值操作，而defer是在订阅者订阅时才创建Observable，此时才进行真正的赋值操作
+可以看到，just操作符是在创建Observable就进行了赋值操作，而defer是在订阅者订阅时才创建Observable，此时才进行真正的赋值操作。
+
+###timer操作符
+timer操作符是创建一串连续的数字，产生这些数字的时间间隔是一定的；这里有两种情况：
+* 一种是隔一段时间产生一个数字，然后就结束，可以理解为延迟产生数字，其流程实例如下： 
+![](https://raw.githubusercontent.com/prohan-git/AndroidNote/master/srcimage/rxjava_timer.png)
+* 一种是每隔一段时间就产生一个数字，没有结束符，也就是是可以产生无限个连续的数字，其流程实例如下： 
 ![](https://raw.githubusercontent.com/prohan-git/AndroidNote/master/srcimage/rxjava_creat.png)
 ![](https://raw.githubusercontent.com/prohan-git/AndroidNote/master/srcimage/rxjava_creat.png)
 ![](https://raw.githubusercontent.com/prohan-git/AndroidNote/master/srcimage/rxjava_creat.png)
