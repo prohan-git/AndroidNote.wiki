@@ -194,8 +194,8 @@ timer操作符是创建一串连续的数字，产生这些数字的时间间隔
 * 一种是隔一段时间产生一个数字，然后就结束，可以理解为延迟产生数字，其流程实例如下： 
 ![](https://raw.githubusercontent.com/prohan-git/AndroidNote/master/srcimage/rxjava_timer.png)
 * 一种是每隔一段时间就产生一个数字，没有结束符，也就是是可以产生无限个连续的数字，其流程实例如下： 
-![](https://raw.githubusercontent.com/prohan-git/AndroidNote/master/srcimage/rxjava_creat.png)
-![](https://raw.githubusercontent.com/prohan-git/AndroidNote/master/srcimage/rxjava_creat.png)
-![](https://raw.githubusercontent.com/prohan-git/AndroidNote/master/srcimage/rxjava_creat.png)
-![](https://raw.githubusercontent.com/prohan-git/AndroidNote/master/srcimage/rxjava_creat.png)
+![](https://raw.githubusercontent.com/prohan-git/AndroidNote/master/srcimage/rxjava_interval.png)
+![](https://raw.githubusercontent.com/prohan-git/AndroidNote/master/srcimage/rxjava_interva2.png)
+![](https://raw.githubusercontent.com/prohan-git/AndroidNote/master/srcimage/rxjava_range.png)
+![](https://raw.githubusercontent.com/prohan-git/AndroidNote/master/srcimage/rxjava_repeat.png)
 ![](https://raw.githubusercontent.com/prohan-git/AndroidNote/master/srcimage/rxjava_creat.png)
