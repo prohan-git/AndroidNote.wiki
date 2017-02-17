@@ -195,7 +195,183 @@ timer操作符是创建一串连续的数字，产生这些数字的时间间隔
 ![](https://raw.githubusercontent.com/prohan-git/AndroidNote/master/srcimage/rxjava_timer.png)
 * 一种是每隔一段时间就产生一个数字，没有结束符，也就是是可以产生无限个连续的数字，其流程实例如下： 
 ![](https://raw.githubusercontent.com/prohan-git/AndroidNote/master/srcimage/rxjava_interval.png)
-![](https://raw.githubusercontent.com/prohan-git/AndroidNote/master/srcimage/rxjava_interva2.png)
+timer操作符默认情况下是运行在一个新线程上的，当然你可以通过传入参数来修改其运行的线程。 
+
+```java
+        //每隔两秒产生一个数字
+        Observable.timer(2, 2, TimeUnit.SECONDS).subscribe(new Subscriber<Long>() {
+            @Override
+            public void onCompleted() {
+                System.out.println("Sequence complete.");
+            }
+
+            @Override
+            public void onError(Throwable e) {
+                System.out.println("error:" + e.getMessage());
+            }
+
+            @Override
+            public void onNext(Long aLong) {
+                System.out.println("Next:" + aLong.toString());
+            }
+        });
+```
+###range操作符
+range操作符是创建一组在从n开始，个数为m的连续数字，比如range(3,10)，就是创建3、4、5…12的一组数字，其流程实例如下
 ![](https://raw.githubusercontent.com/prohan-git/AndroidNote/master/srcimage/rxjava_range.png)
+
+```java
+//产生从3开始，个数为10个的连续数字
+        Observable.range(3,10).subscribe(new Subscriber<Integer>() {
+            @Override
+            public void onCompleted() {
+                System.out.println("Sequence complete.");
+            }
+
+            @Override
+            public void onError(Throwable e) {
+                System.out.println("error:" + e.getMessage());
+            }
+
+            @Override
+            public void onNext(Integer i) {
+                System.out.println("Next:" + i.toString());
+            }
+        });
+````
+运行结果如下： 
+Next:3 
+Next:4 
+Next:5 
+Next:6 
+…. 
+Next:12 
+Sequence complete.
+```java
+        //前者: 间隔一段时间让range发出一个事件 
+        Observable.zip(  
+                Observable.interval(1, TimeUnit.SECONDS),  
+                Observable.range(0, 10), (aLong, integer) -> integer)  
+                .subscribe(System.out::println);  
+  
+        //后者: 延迟一段时间执行range  
+        Observable.timer(2, TimeUnit.SECONDS)  
+                .flatMap(aLong -> Observable.range(0, 10))  
+                .subscribe(System.out::println);  
+```
+###repeat/repeatWhen操作符
+repeat操作符是对某一个Observable，重复产生多次结果，其流程实例如下
 ![](https://raw.githubusercontent.com/prohan-git/AndroidNote/master/srcimage/rxjava_repeat.png)
-![](https://raw.githubusercontent.com/prohan-git/AndroidNote/master/srcimage/rxjava_creat.png)
+
+repeatWhen操作符是对某一个Observable，有条件地重新订阅从而产生多次结果，其流程实例如下： 
+![](https://raw.githubusercontent.com/prohan-git/AndroidNote/master/srcimage/rxjava_repeatwhen.png)
+
+repeat和repeatWhen操作符默认情况下是运行在一个新线程上的，当然你可以通过传入参数来修改其运行的线程
+
+repeat调用例子如下：
+```java
+//连续产生两组(3,4,5)的数字
+        Observable.range(3,3).repeat(2).subscribe(new Subscriber<Integer>() {
+            @Override
+            public void onCompleted() {
+                System.out.println("Sequence complete.");
+            }
+
+            @Override
+            public void onError(Throwable e) {
+                System.out.println("error:" + e.getMessage());
+            }
+
+            @Override
+            public void onNext(Integer i) {
+                System.out.println("Next:" + i.toString());
+            }
+        });
+```
+运行结果如下： 
+Next:3
+
+Next:4 
+
+Next:5 
+
+Next:3 
+
+Next:4 
+
+Next:5 
+
+Sequence complete.
+
+
+repeatWhen调用例子如下：
+
+```java
+Observable.just(1,2,3).repeatWhen(new Func1<Observable<? extends Void>, Observable<?>>() {
+            @Override
+            public Observable<?> call(Observable<? extends Void> observable) {
+                //重复3次
+                return observable.zipWith(Observable.range(1, 3), new Func2<Void, Integer, Integer>() {
+                    @Override
+                    public Integer call(Void aVoid, Integer integer) {
+                        return integer;
+                    }
+                }).flatMap(new Func1<Integer, Observable<?>>() {
+                    @Override
+                    public Observable<?> call(Integer integer) {
+                        System.out.println("delay repeat the " + integer + " count");
+                        //1秒钟重复一次
+                        return Observable.timer(1, TimeUnit.SECONDS);
+                    }
+                });
+            }
+        }).subscribe(new Subscriber<Integer>() {
+            @Override
+            public void onCompleted() {
+                System.out.println("Sequence complete.");
+            }
+
+            @Override
+            public void onError(Throwable e) {
+                System.err.println("Error: " + e.getMessage());
+            }
+
+            @Override
+            public void onNext(Integer value) {
+                System.out.println("Next:" + value);
+            }
+        });
+```
+运行结果如下： 
+
+Next:1 
+
+Next:2 
+
+Next:3 
+
+repeat the 1 count 
+
+Next:1 
+
+Next:2 
+
+Next:3 
+
+repeat the 2 count 
+
+Next:1 
+
+Next:2 
+
+Next:3 
+
+repeat the 3 count 
+
+Next:1 
+
+Next:2 
+
+Next:3 
+
+Sequence complete.
