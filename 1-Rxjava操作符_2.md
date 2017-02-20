@@ -120,3 +120,123 @@ Observable.from(communities)
 ```
 ####SwitchMap
 RxJava还实现了switchMap操作符。它和flatMap很像，除了一点：当原始Observable发射一个新的数据（Observable）时，它将取消订阅并停止监视产生执之前那个数据的Observable，只监视当前这一个。
+###groupBy操作符
+
+RxJava实现了groupBy操作符。它返回Observable的一个特殊子类GroupedObservable，实现了GroupedObservable接口的对象有一个额外的方法getKey，这个Key用于将数据分组到指定的Observable。
+
+注意：groupBy将原始Observable分解为一个发射多个GroupedObservable的Observable，一旦有订阅，每个GroupedObservable就开始缓存数据。因此，如果你忽略这些GroupedObservable中的任何一个，这个缓存可能形成一个潜在的内存泄露。因此，如果对某个GroupedObservable不想观察处理，也不要忽略GroupedObservable。你应该使用像take(0)这样会丢弃自己的缓存的操作符。
+
+如果你取消订阅一个GroupedObservable，那个Observable将会终止。如果之后原始的Observable又发射了一个与这个Observable的Key匹配的数据，groupBy将会为这个Key创建一个新的GroupedObservable。
+![](https://raw.githubusercontent.com/prohan-git/AndroidNote/master/srcimage/groupBy.png)
+```java
+Observable.interval(1, TimeUnit.SECONDS).take(10).groupBy(new Func1<Long, Long>() {
+            @Override
+            public Long call(Long value) {
+                //按照key为0,1,2分为3组
+                return value % 3;
+            }
+        }).subscribe(new Action1<GroupedObservable<Long, Long>>() {
+            @Override
+            public void call(GroupedObservable<Long, Long> result) {
+                result.subscribe(new Action1<Long>() {
+                    @Override
+                    public void call(Long value) {
+                        System.out.println("key:" + result.getKey() +", value:" + value);
+                    }
+                });
+            }
+        });
+```
+```
+运行结果如下： 
+key:0, value:0 
+key:1, value:1 
+key:2, value:2 
+key:0, value:3 
+key:1, value:4 
+key:2, value:5 
+key:0, value:6 
+key:1, value:7 
+key:2, value:8 
+key:0, value:9
+```
+####scan操作符
+
+scan操作符通过遍历源Observable产生的结果，依次对每一个结果项按照指定规则进行运算，计算后的结果作为下一个迭代项参数，每一次迭代项都会把计算结果输出给订阅者。
+![](https://raw.githubusercontent.com/prohan-git/AndroidNote/master/srcimage/scan.png)
+```java
+Observable.just(1, 2, 3, 4, 5)
+    .scan(new Func2<Integer, Integer, Integer>() {
+        @Override
+        public Integer call(Integer sum, Integer item) {
+            //参数sum就是上一次的计算结果
+            return sum + item;
+        }
+    }).subscribe(new Subscriber<Integer>() {
+        @Override
+        public void onNext(Integer item) {
+            System.out.println("Next: " + item);
+        }
+
+        @Override
+        public void onError(Throwable error) {
+            System.err.println("Error: " + error.getMessage());
+        }
+
+        @Override
+        public void onCompleted() {
+            System.out.println("Sequence complete.");
+        }
+    });
+```
+```
+运行结果如下： 
+Next: 1 
+Next: 3 
+Next: 6 
+Next: 10 
+Next: 15 
+Sequence complete.
+```
+####window操作符
+
+window操作符非常类似于buffer操作符，区别在于buffer操作符产生的结果是一个List缓存，而window操作符产生的结果是一个Observable，订阅者可以对这个结果Observable重新进行订阅处理。
+
+window操作符有很多个重载方法，这里只举一个简单的例子，其流程图如下： 
+![](https://raw.githubusercontent.com/prohan-git/AndroidNote/master/srcimage/window.png)
+```java
+Observable.interval(1, TimeUnit.SECONDS).take(12)
+                .window(3, TimeUnit.SECONDS)
+                .subscribe(new Action1<Observable<Long>>() {
+                    @Override
+                    public void call(Observable<Long> observable) {
+                        System.out.println("subdivide begin......");
+                        observable.subscribe(new Action1<Long>() {
+                            @Override
+                            public void call(Long aLong) {
+                                System.out.println("Next:" + aLong);
+                            }
+                        });
+                    }
+                });
+```
+```
+运行结果如下： 
+subdivide begin…… 
+Next:0 
+Next:1 
+subdivide begin…… 
+Next:2 
+Next:3 
+Next:4 
+subdivide begin…… 
+Next:5 
+Next:6 
+Next:7 
+subdivide begin…… 
+Next:8 
+Next:9 
+Next:10 
+subdivide begin…… 
+Next:11
+```
