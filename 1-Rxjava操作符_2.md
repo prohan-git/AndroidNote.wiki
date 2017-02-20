@@ -203,7 +203,7 @@ Sequence complete.
 window操作符非常类似于buffer操作符，区别在于buffer操作符产生的结果是一个List缓存，而window操作符产生的结果是一个Observable，订阅者可以对这个结果Observable重新进行订阅处理。
 
 window操作符有很多个重载方法，这里只举一个简单的例子，其流程图如下： 
-![](https://raw.githubusercontent.com/prohan-git/AndroidNote/master/srcimage/window.png)
+![](https://raw.githubusercontent.com/prohan-git/AndroidNote/master/srcimage/window5.png)
 ```java
 Observable.interval(1, TimeUnit.SECONDS).take(12)
                 .window(3, TimeUnit.SECONDS)
