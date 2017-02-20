@@ -98,3 +98,25 @@ private Observable<File> listFiles(File f){
 注意：如果任何一个通过这个flatMap操作产生的单独的Observable调用onError异常终止了，这个Observable自身会立即调用onError并终止。
 
 > 还有一个concatMap操作符，它类似于最简单版本的flatMap，但是它按次序连接而不是合并那些生成的Observables，然后产生自己的数据序列。
+####FlatMapIterable
+
+flatMapIterable()和flatMap()几乎是一样的，不同的是flatMapIterable()它转化的多个Observable是使用Iterable作为源数据的。
+
+```java
+Observable.from(communities)
+        .flatMapIterable(new Func1<Community, Iterable<House>>() {
+            @Override
+            public Iterable<House> call(Community community) {
+                return community.houses;
+            }
+        })
+        .subscribe(new Action1<House>() {
+
+            @Override
+            public void call(House house) {
+
+            }
+        });
+```
+####SwitchMap
+RxJava还实现了switchMap操作符。它和flatMap很像，除了一点：当原始Observable发射一个新的数据（Observable）时，它将取消订阅并停止监视产生执之前那个数据的Observable，只监视当前这一个。
