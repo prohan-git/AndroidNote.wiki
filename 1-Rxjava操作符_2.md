@@ -57,3 +57,38 @@ flatMap操作符是把Observable产生的结果转换成多个Observable，然�
 flatMap操作符通过传入一个函数作为参数转换源Observable，在这个函数中，你可以自定义转换规则，最后在这个函数中返回一个新的Observable，然后flatMap操作符通过合并这些Observable结果成一个Observable，并依次提交结果给订阅者。
 
 值得注意的是，flatMap操作符在合并Observable结果时，有可能存在交叉的情况，如下流程图所示： 
+![](https://raw.githubusercontent.com/prohan-git/AndroidNote/master/srcimage/mergeMap.png)
+```java
+private Observable<File> listFiles(File f){
+        if(f.isDirectory()){
+            return Observable.from(f.listFiles()).flatMap(new Func1<File, Observable<File>>() {
+                @Override
+                public Observable<File> call(File file) {
+                    return listFiles(f);
+                }
+            });
+        } else {
+            return Observable.just(f);
+        }
+    }
+
+
+    @Override
+    public void onClick(View v) {
+        Observable.just(getApplicationContext().getExternalCacheDir())
+                .flatMap(new Func1<File, Observable<File>>() {
+                    @Override
+                    public Observable<File> call(File file) {
+                        //参数file是just操作符产生的结果，这里判断file是不是目录文件，如果是目录文件，则递归查找其子文件flatMap操作符神奇的地方在于，返回的结果还是一个Observable，而这个Observable其实是包含多个文件的Observable的，输出应该是ExternalCacheDir下的所有文件
+                        return listFiles(file);
+                    }
+                })
+                .subscribe(new Action1<File>() {
+                    @Override
+                    public void call(File file) {
+                        System.out.println(file.getAbsolutePath());
+                    }
+                });
+
+    }
+```
