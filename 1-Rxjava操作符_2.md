@@ -163,6 +163,9 @@ key:0, value:9
 ####scan操作符
 
 scan操作符通过遍历源Observable产生的结果，依次对每一个结果项按照指定规则进行运算，计算后的结果作为下一个迭代项参数，每一次迭代项都会把计算结果输出给订阅者。
+
+Scan操作符对原始Observable发射的第一项数据应用一个函数，然后将那个函数的结果作为自己的第一项数据发射。它将函数的结果同第二项数据一起填充给这个函数来产生它自己的第二项数据。它持续进行这个过程来产生剩余的数据序列。这个操作符在某些情况下被叫做accumulator。
+
 ![](https://raw.githubusercontent.com/prohan-git/AndroidNote/master/srcimage/scan.png)
 ```java
 Observable.just(1, 2, 3, 4, 5)
