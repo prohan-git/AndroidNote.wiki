@@ -162,33 +162,32 @@ key:0, value:9
 
 
 ```java
-    private void doRxjavaGroupBy() {
+private void doRxjavaGroupBy() {
 
-        List<House> houses = new ArrayList<>();
-        houses.add(new House("中粮·海景壹号", "中粮海景壹号新出大平层！总价4500W起"));
-        houses.add(new House("竹园新村", "满五唯一，黄金地段"));
-        houses.add(new House("中粮·海景壹号", "毗邻汤臣一品"));
-        houses.add(new House("竹园新村", "顶层户型，两室一厅"));
-        houses.add(new House("中粮·海景壹号", "南北通透，豪华五房"));
-        Observable<GroupedObservable<String, House>> groupByCommunityNameObservable = Observable.from(houses)
-                .groupBy(new Func1<House, String>() {
+    List<House> houses = new ArrayList<>();
+    houses.add(new House("中粮·海景壹号", "中粮海景壹号新出大平层！总价4500W起"));
+    houses.add(new House("竹园新村", "满五唯一，黄金地段"));
+    houses.add(new House("中粮·海景壹号", "毗邻汤臣一品"));
+    houses.add(new House("竹园新村", "顶层户型，两室一厅"));
+    houses.add(new House("中粮·海景壹号", "南北通透，豪华五房"));
+    Observable<GroupedObservable<String, House>> groupByCommunityNameObservable = Observable.from(houses)
+            .groupBy(new Func1<House, String>() {
 
-                    @Override
-                    public String call(House house) {
-                        return house.communityName;
-                    }
-                });
-        Observable.concat(groupByCommunityNameObservable)
-                .subscribe(new Action1<House>() {
+                @Override
+                public String call(House house) {
+                    return house.communityName;
+                }
+            });
+    Observable.concat(groupByCommunityNameObservable)
+            .subscribe(new Action1<House>() {
 
-                    @Override
-                    public void call(House house) {
+                @Override
+                public void call(House house) {
 
-                        System.out.println("小区:" + house.communityName + "; 房源描述:" + house.desc);
-                    }
-                });
-
-    }
+                    System.out.println("小区:" + house.communityName + "; 房源描述:" + house.desc);
+                }
+            });
+  }
 ```
 ```
 小区:中粮·海景壹号; 房源描述:中粮海景壹号新出大平层！总价4500W起
