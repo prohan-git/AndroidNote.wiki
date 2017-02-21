@@ -159,6 +159,44 @@ key:1, value:7
 key:2, value:8 
 key:0, value:9
 ```
+
+
+```java
+    private void doRxjavaGroupBy() {
+
+        List<House> houses = new ArrayList<>();
+        houses.add(new House("中粮·海景壹号", "中粮海景壹号新出大平层！总价4500W起"));
+        houses.add(new House("竹园新村", "满五唯一，黄金地段"));
+        houses.add(new House("中粮·海景壹号", "毗邻汤臣一品"));
+        houses.add(new House("竹园新村", "顶层户型，两室一厅"));
+        houses.add(new House("中粮·海景壹号", "南北通透，豪华五房"));
+        Observable<GroupedObservable<String, House>> groupByCommunityNameObservable = Observable.from(houses)
+                .groupBy(new Func1<House, String>() {
+
+                    @Override
+                    public String call(House house) {
+                        return house.communityName;
+                    }
+                });
+        Observable.concat(groupByCommunityNameObservable)
+                .subscribe(new Action1<House>() {
+
+                    @Override
+                    public void call(House house) {
+
+                        System.out.println("小区:" + house.communityName + "; 房源描述:" + house.desc);
+                    }
+                });
+
+    }
+```
+```
+小区:中粮·海景壹号; 房源描述:中粮海景壹号新出大平层！总价4500W起
+小区:中粮·海景壹号; 房源描述:毗邻汤臣一品
+小区:中粮·海景壹号; 房源描述:南北通透，豪华五房
+小区:竹园新村; 房源描述:满五唯一，黄金地段
+小区:竹园新村; 房源描述:顶层户型，两室一厅
+```
 ####scan操作符
 
 scan操作符通过遍历源Observable产生的结果，依次对每一个结果项按照指定规则进行运算，计算后的结果作为下一个迭代项参数，每一次迭代项都会把计算结果输出给订阅者。
