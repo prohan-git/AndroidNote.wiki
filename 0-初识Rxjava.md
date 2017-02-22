@@ -1,3 +1,4 @@
+[官方Rxjava文档](https://www.gitbook.com/book/mcxiaoke/rxdocs)
 原文连接：http://gank.io/post/560e15be2dca930e00da1083#toc_1 扔物线
 
 ```java
